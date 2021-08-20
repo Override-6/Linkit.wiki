@@ -16,5 +16,10 @@ Linkit is a framework meant for network uses. //TODO: Continue this part
    * Scala compiler
 * Java compiler (not requiered)
 
-    
+# Architecture Overview
+## Modules
+The architecture of the Linkit Framework is actually simple :
+You have the API, that contains all the abstraction, then the Engine Module, that implements the API and abstracts a part of the connection management for the Server and Clients modules.
+## Application
+As for the modules, you have the ApplicationContext interface defined in the API, then the LinkitApplication, which is an abstract class that defines most of the Engine's code, and finally the ServerApplication and ClientApplication that handles the connections
    
