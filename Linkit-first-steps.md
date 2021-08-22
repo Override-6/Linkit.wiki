@@ -11,15 +11,17 @@ val config           = new ServerApplicationConfigBuilder {
             override val resourceFolder: String = resourcesFolder
         }
 ```
-You may be intriguated by the lack of option. Dont worry: if you don't override an option, the default one will be used. Here the configuration used only overrides the most important option (which MUST be defined by the user): the `resourceFolder`. If you took a look at Linkit's requirements, you may be aware that Linkit needs to store all the resources it generates. to do that, Linkits needs a resourve folder in which all generated classes, scripts, sources etc will be stored.
-## Launching the application then Open a connection.
-When you get your `config` object, you'll need to call the static method `launch` of the application you want to launch. (ServerApplication for the Server Engine, and ClientApplication for the Client Engine)
+You may be intriguated by the lack of option. Dont worry: if you don't override an option, the default one will be used. Here, the used configuration only overrides the most important option (which MUST be defined by the user): the `resourceFolder`. If you took a look at Linkit's requirements, you may be aware that Linkit needs a resource folder in which it can store all the resources it generates. to do that, Linkit needs a resource folder in which all generated classes, scripts, sources etc will be stored.
+
+## Launch the application then Open a connection.
+Once you get your `config` object, you'll need to call the static method `launch` of the application you want to launch. (ServerApplication for the Server Engine, and ClientApplication for the Client Engine)
 
 ```scala
 val serverApp = ServerApplication.launch(config, getClass)
 ```
  ### « But, what is the "getClass" argument ? »
-Well, When the Application launches, it's gonna do a Class mapping over all the jdk's classes (following an internal class filter). This mapping has been created for serialisation, in order to make packets 60% shorter than they could be if classes would be defined by their names instead of an identifier. In fact, the second argument of the `launch` method is a  vararg. All the given classes' jar location will be used by the ClassMapping in order to map the entire library they are contained. This means that only one class of each used library may be given, including the current program that uses the LinkitFramework. For example, if you want to send packets containg a GSON's library object, you must also put any class contained in the GSON library.
+Well, When the Application launches, it's gonna do a Class mapping over all the jdk's classes (following an internal class filter). This mapping has been created for serialisation, in order to make packets 60% shorter than they could be if classes would be defined by their names instead of a mapped identifier. In fact, the second argument of the `launch` method is a  vararg. All the given classes' jar location will be used by the ClassMapping in order to map the entire library they are contained. This means that only one class of each used library may be given, including the current program that uses the LinkitFramework. For example, if you want to send packets containg a GSON's library object, you must also put any class contained in the GSON library.
 
 ### Okay, now let's create a connection 
-Once you have you application, you can use the methods defined in the ServerApplication in order to open a connection (`openServerConnection`). The ApplicationContext trait does not contains method that allows you to handle connection (as it's an implementation stuff). For ClientApplication, it would be `openClientConnection`
+Because the ApplicationContext trait does not defines method that allows you to handle connection (as it's an implementation stuff), you'll have to do it by using the methods that comes from its implementation.
+Once you have your application, you can use the methods defined in the ServerApplication in order to open a connection (`openServerConnection`), for ClientApplication, it is `openClientConnection`.
