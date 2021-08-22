@@ -1,11 +1,32 @@
 # What is Linkit ?
-Linkit is a Scala framework that is designed to make the development of connected systems as easy and autonomous as possible. To do this, Linkit offers two types of functionality, "Connected" functionality, which have reciprocal actions on the machines involved, and "Local" functionality, such as resource management, which is however adapted to a connected use.
+Linkit is a Scala framework that is designed to make the development of connected systems as easy and autonomous as possible. To do this, Linkit offers two types of functionality, "Connected" (or "Connection") functionality, which have reciprocal actions on the machines involved, and "Local" functionality, such as resource management, which is however adapted to a connected use.
 
 ## How is it "Autonomous"? 
-Linkit's goal is to satisfy the user's needs by making sure that he writes as little code as possible. For example, the serialization system allows to send any object (it uses "Unsafe" methods, but this is configurable, so that it uses safer methods, which in return makes the serialization less removable), or the creation of connected objects, called "Synchronized" is done for any object without the user having to write code to make an object suitable for synchronization (it is however necessary to ensure that the class of the object is extensible).
+Linkit's goal is to satisfy the user's needs by making sure that he writes as little code as possible. For example, the serialization system allows to send any object (it uses "Unsafe" methods, but this is configurable, so that it uses safer methods, which in return makes the serialization less removable), or the creation of connected objects, called "Synchronized objects" is done for any object without the user having to write code to make an object suitable for synchronization (it is however necessary to ensure that the class of the object is extensible).
 
 ## If Linkit is too autonomous, maybe it is complicated for the user to do specific things?
 Well no, because everything is configurable. You can define your own rules and each class is designed to be extensible. Moreover, the scripting system makes the configuration dynamic, combinable and easily "storable" in dedicated resource files. For synchronized objects (a great feature of this framework) a language, which supports the integration of Scala code (soberly called the "behavior" (or ".bhv") language) has been developed in order to be able to precisely keep the control of these objects and describe their behavior.
+
+# Features
+## Connection Features
+* Multiple connection per application.
+* Synchronized/Shared cache : 
+   - Extendable and easy to use shared cache system.
+   - Simple shared caches             : Shared Collection, Shared Map, Shared Instances
+   - More complex and powerful caches : Synchronized objects, (like CORBA) but more powerful because any kind of object (see specification) can be synchronized without writing any piece of code.
+     However, the synchronised objects' behaviors can be controlled using Behavior descriptors and ".bhv" files. (see wiki for more).
+* Static RMI. basic feature but can be very powerful if combined with synchronized objects.
+* Packet management, (registrable channels, Multithreaded packet injection, extendable system)
+* Customizable / Configurable packet persistence.
+
+## Local Features
+Most of local features are a non negligeable help for writing and maintaining your network developement.  
+* Resource handling (Attach a representation for a Folder or a File, Access to resources of a distant machine, checksums).  
+* ForkJoinPool-like thread system + Using Scala Futures for thread tasks.  
+* Simple Class Source generation (using ClassBlueprints) and language Compilator management in order to quickly create classes at runtime.  
+* ClassMapping (Mainly used for Packet Persistence) Simply assignates a class name to its name hashcode code.  
+* Script creation. Write your code in a file and then use it for configuration, simple execution, performing remote code execution... 
+
 
 # Requirements
 * Linkit needs a modern Java version to execute (Java > 11) 
