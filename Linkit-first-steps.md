@@ -1,0 +1,20 @@
+# Let's start Linkit
+First of all, let's remember that Linkit have two implementations of the Engine (Client and Server), For all examples and explanations, we will use the Server Engine. But keep in mind that it's exactly the same for the Client Engine.
+
+## Configuration
+So, let's start Linkit ! For that we need an ApplicationConfiguration, that we can build using the ServerApplicationConfigBuilder. The applicatoon configuration defines all parameters and stuff that will be used during the app configuration.  
+//TODO dress the list of all configuration parameters.
+
+```scala
+//Replace "Server" with "Client" for Client launch.
+val config           = new ServerApplicationConfigBuilder {
+            override val resourceFolder: String = resourcesFolder
+        }
+```
+You may be intriguated by the lack of option. Dont worry: if you don't override an option, the default one will be used. Here the configuration used only overrides the most important option (which MUST be defined by the user): the `resourceFolder`. If you took a look at Linkit's requirements, you may be aware that Linkit needs to store all the resources it generates. to do that, Linkits needs a resourve folder in which all generated classes, scripts, sources etc will be stored.
+## Launching the application then Open a connection.
+when you get your `config` object, you'll need to call the static method `launch` of the application you want to launch (ServerApplication for the Server Engine, and ClientApplication for the Client Engine). 
+```scala
+val serverApp = ServerApplication.launch(config, getClass)
+```
+ « But, what is the "getClass" argument » well, 
