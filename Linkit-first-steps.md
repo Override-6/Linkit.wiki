@@ -27,4 +27,37 @@ Because the ApplicationContext trait does not defines method that allows you to 
 Once you have your application, you can use the methods defined in the ServerApplication in order to open a connection (`openServerConnection`), for ClientApplication, it is `openClientConnection`.
 
 ## Connection Configuration
-For the ServerApplication, the `openServerConnection` method contains a `ServerConnectionConfiguration` parameter which is used to configure the new connection.
+As for the Application, a Connection must be opened from a ConnectionConfiguration.
+### List of the configurable values for ConnectionConfigurations
+//TODO
+We will create the minimal required ServerConnectionConfiguration in order to open a ServerConnection.
+```scala
+val serverConfig = new ServerConnectionConfigBuilder {
+                    override val identifier: String = "Server1"
+                    override val port      : Int    = 48484
+}
+```
+Then, simply do
+```scala
+serverApp.openServerConnection(serverConfig)
+```
+You can open an unlimited number of connection, if you want to retrieve a connection from its string identifier or its port number, you can use ApplicationContext#getConnection
+
+### Using Schematics
+Well, we have created our first application and opened one connection, but we could do this using less code. Schematics are a parameter defined in the ApplicationConfiguration Builders that allows you to define multiple  connections configuration.  
+Here is an example: 
+
+```scala
+val config           = new ServerApplicationConfigBuilder {
+            override val resourceFolder: String = resourcesFolder
+            loadSchematic = new ScalaServerAppSchematic {
+                servers += new ServerConnectionConfigBuilder {
+                    override val identifier: String = "Server1"
+                    override val port      : Int    = 48484
+                }
+                server += //you can define another connection
+            }
+        }
+val serverApp = ServerApplication.launch(config, getClass)
+val server1 = serverApp.getConnecion("Server1")
+```
