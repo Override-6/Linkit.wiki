@@ -1,7 +1,7 @@
 # Let's start Linkit
 First of all, let's remember that Linkit have two implementations of the Engine (Client and Server), For all examples and explanations, we will use the Server Engine. But keep in mind that it's exactly the same for the Client Engine.
 
-## Configuration
+## Application Configuration
 So, let's start Linkit ! For that we need an ApplicationConfiguration, that we can build using the ServerApplicationConfigBuilder. The applicatoon configuration defines all parameters and stuff that will be used during the app configuration.  
 //TODO dress the list of all configuration parameters.
 
@@ -25,3 +25,6 @@ Well, When the Application launches, it's gonna do a Class mapping over all the 
 ### Okay, now let's create a connection 
 Because the ApplicationContext trait does not defines method that allows you to handle connection (as it's an implementation stuff), you'll have to do it by using the methods that comes from its implementation.
 Once you have your application, you can use the methods defined in the ServerApplication in order to open a connection (`openServerConnection`), for ClientApplication, it is `openClientConnection`.
+
+## Connection Configuration
+For the ServerApplication, the `openServerConnection` method contains a `ServerConnectionConfiguration` parameter which is used to configure the new connection.
