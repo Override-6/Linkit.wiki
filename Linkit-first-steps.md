@@ -17,4 +17,4 @@ when you get your `config` object, you'll need to call the static method `launch
 ```scala
 val serverApp = ServerApplication.launch(config, getClass)
 ```
- « But, what is the "getClass" argument » well, 
+ « But, what is the "getClass" argument ? » Well, When the Application launches, it's gonna do a Class mapping over all the jdk's classes (following an internal class filter). This mapping has been created for serialisation, in order to make packets 60% shorter than they could be if classes would be defined by their names instead of an identifier. In fact, the second argument of the `launch` method is a `Class[_]` vararg. All the given classes' jar location will be used by the ClassMapping in order to map the entire library they are contained. This means that only one class of each used library may be given, including the current program that uses the LinkitFramework.
