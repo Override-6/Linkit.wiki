@@ -7,9 +7,9 @@ So, let's start Linkit ! For that we need an ApplicationConfiguration, that we c
 
 ```scala
 //Replace "Server" with "Client" for Client launch.
-val config           = new ServerApplicationConfigBuilder {
-            override val resourceFolder: String = resourcesFolder
-        }
+val config = new ServerApplicationConfigBuilder {
+      override val resourceFolder: String = resourcesFolder
+}
 ```
 You may be intriguated by the lack of option. Dont worry: if you don't override an option, the default one will be used. Here, the used configuration only overrides the most important option (which MUST be defined by the user): the `resourceFolder`. If you took a look at Linkit's requirements, you may be aware that Linkit needs a resource folder in which it can store all the resources it generates. to do that, Linkit needs a resource folder in which all generated classes, scripts, sources etc will be stored.
 
@@ -33,8 +33,8 @@ As for the Application, a Connection must be opened from a ConnectionConfigurati
 We will create the minimal required ServerConnectionConfiguration in order to open a ServerConnection.
 ```scala
 val serverConfig = new ServerConnectionConfigBuilder {
-                    override val identifier: String = "Server1"
-                    override val port      : Int    = 48484
+     override val identifier: String = "Server1"
+     override val port      : Int    = 48484
 }
 ```
 Then, simply do
@@ -48,16 +48,16 @@ Well, we have created our first application and opened one connection, but we co
 Here is an example: 
 
 ```scala
-val config           = new ServerApplicationConfigBuilder {
-            override val resourceFolder: String = resourcesFolder
-            loadSchematic = new ScalaServerAppSchematic {
-                servers += new ServerConnectionConfigBuilder {
-                    override val identifier: String = "Server1"
-                    override val port      : Int    = 48484
-                }
-                server += //you can define another connection
-            }
+val config = new ServerApplicationConfigBuilder {
+    override val resourceFolder: String = resourcesFolder
+    loadSchematic = new ScalaServerAppSchematic {
+        servers += new ServerConnectionConfigBuilder {
+             override val identifier: String = "Server1"
+             override val port      : Int    = 48484
         }
+            server += //you can define another connection
+        }
+    }
 val serverApp = ServerApplication.launch(config, getClass)
 val server1 = serverApp.getConnecion("Server1")
 ```
