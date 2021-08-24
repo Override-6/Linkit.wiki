@@ -55,9 +55,9 @@ val config = new ServerApplicationConfigBuilder {
              override val identifier: String = "Server1"
              override val port      : Int    = 48484
         }
-            server += //you can define another connection
-        }
+        server += //you can define another connection
     }
+}
 val serverApp = ServerApplication.launch(config, getClass)
 val server1 = serverApp.getConnecion("Server1")
 ```
