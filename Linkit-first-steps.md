@@ -43,7 +43,7 @@ serverApp.openServerConnection(serverConfig)
 ```
 You can open an unlimited number of connection, if you want to retrieve a connection from its string identifier or its port number, you can use ApplicationContext#getConnection
 
-### Using Schematics
+## Using Schematics
 Well, we have created our first application and opened one connection, but we could do this using less code. Schematics are a parameter defined in the ApplicationConfiguration Builders that allows you to define multiple  connections configuration.  
 Here is an example: 
 
