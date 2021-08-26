@@ -29,7 +29,7 @@ Once you have your application, you can use the methods defined in the ServerApp
 ## Connection Configuration
 As for the Application, a Connection must be opened from a ConnectionConfiguration.
 ### List of the configurable values for ConnectionConfigurations
-//TODO
+//TODO  
 We will create the minimal required ServerConnectionConfiguration in order to open a ServerConnection.
 ```scala
 val serverConfig = new ServerConnectionConfigBuilder {
