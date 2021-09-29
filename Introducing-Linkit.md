@@ -35,14 +35,6 @@ Most of local features are a non negligeable help for writing and maintaining yo
 * Linkit must have an access to the file system in order to cache needed resources
    * Generated classes used for object synchronization, scripting and ".bhv" language code integration are stored in a folder in order to avoid the class generators to compile classes each time.
 
-## Dependencies
-* Reactor
-* Google Gson
-* Scala 2.13.6
-   * Scala-library
-   * Scala-reflection
-   * Scala compiler
-
 # Architecture Overview
 ## Modules
 The architecture of the Linkit Framework is actually simple :
