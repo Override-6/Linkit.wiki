@@ -1,3 +1,7 @@
+**First of all**
+The Wiki is currently being drafted, as long as the Linkit Project becomes mature. 
+Don't be disturbed by some "//TODO", the (small) size of some categories or even illogical sentences.
+
 # What is Linkit ?
 Linkit is a Scala framework that is designed to make the development of connected systems as easy and autonomous as possible. The framework handles multi connection, packet serialisation, handling, creation and injection, resources management, synchronized caches are also supported (refer to this page), Those features have been created and designed in order to make the user not aware of the network network management, to only take care about what to do with the network that linkit is able to generate
 
