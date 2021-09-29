@@ -1,4 +1,4 @@
-### First of all
+## First of all
 The Wiki is currently being drafted, as long as the Linkit Project becomes mature. 
 Don't be disturbed by some "//TODO", the (small) size of some categories or even illogical sentences.
 
